@@ -1,0 +1,23 @@
+# CODEOWNERS — who reviews what.
+# See https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+#
+# Order matters: the last matching pattern wins. Use teams (@org/team) or
+# usernames (@user). Owners are auto-requested as reviewers on PRs.
+
+# default owner — applies when no other rule matches
+*                       @your-org/maintainers
+
+# documentation
+*.md                    @your-org/docs
+docs/                   @your-org/docs
+
+# SDD artifacts
+specs/                  @your-org/architects
+specs/constitution.md   @your-org/architects @your-org/maintainers
+
+# CI / build
+/.github/               @your-org/devops
+/Makefile               @your-org/devops
+
+# security-sensitive
+SECURITY.md             @your-org/security

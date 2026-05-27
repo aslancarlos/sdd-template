@@ -1,0 +1,71 @@
+# Example CI workflow. Adapt for your stack.
+# See https://docs.github.com/en/actions
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Replace with your stack's setup step:
+      # - uses: actions/setup-python@v5
+      #   with: { python-version: "3.12" }
+      # - uses: actions/setup-node@v4
+      #   with: { node-version: "20" }
+      # - uses: actions/setup-go@v5
+      #   with: { go-version: "1.22" }
+
+      - name: Install
+        run: make install
+
+      - name: Lint
+        run: make lint
+
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    needs: lint
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install
+        run: make install
+
+      - name: Test
+        run: make test
+
+  spec-lint:
+    name: Specs are well-formed
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Every spec folder has spec/plan/tasks
+        run: |
+          set -euo pipefail
+          fail=0
+          for d in specs/[0-9][0-9][0-9]-*/; do
+            for f in spec.md plan.md tasks.md; do
+              if [ ! -f "$d$f" ]; then
+                echo "::error file=$d::missing $f"
+                fail=1
+              fi
+            done
+          done
+          exit $fail

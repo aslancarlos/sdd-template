@@ -1,0 +1,17 @@
+# auto-normalize line endings
+* text=auto eol=lf
+
+# binary files
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+*.pdf   binary
+*.zip   binary
+*.gz    binary
+
+# linguist overrides — keep docs out of language stats
+docs/**       linguist-documentation
+specs/**      linguist-documentation
+*.md          linguist-detectable=true

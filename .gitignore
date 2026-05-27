@@ -1,0 +1,79 @@
+# --- secrets ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+secrets/
+tokens/
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- editors ---
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.recommended.json
+.idea/
+*.swp
+*.swo
+*~
+
+# --- python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# --- node ---
+node_modules/
+*.tsbuildinfo
+.next/
+out/
+.turbo/
+.eslintcache
+coverage/
+
+# --- go ---
+*.test
+*.out
+bin/
+vendor/
+
+# --- rust ---
+target/
+Cargo.lock
+
+# --- java / jvm ---
+*.class
+*.jar
+*.war
+.gradle/
+
+# --- terraform ---
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+
+# --- logs ---
+*.log
+logs/
+
+# --- temp ---
+tmp/
+.tmp/
+.cache/

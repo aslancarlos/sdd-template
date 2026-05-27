@@ -1,0 +1,70 @@
+name: Spec proposal
+description: Propose a new spec (SDD). Use this for any non-trivial feature or change.
+title: "spec: <short title>"
+labels: [spec, triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This template starts the **Spec-Driven Development** workflow.
+        After this issue is acknowledged, open a PR adding `specs/NNN-slug/spec.md`
+        based on `specs/templates/spec.md`.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / motivation
+      description: Who hurts? What is the pain? Why now?
+    validations:
+      required: true
+
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired outcome
+      description: "One sentence: \"After this lands, X can do Y in Z time / with Z guarantee.\""
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Rough scope
+      description: What is in scope? What is explicitly out of scope?
+    validations:
+      required: true
+
+  - type: textarea
+    id: stakeholders
+    attributes:
+      label: Stakeholders
+      description: Who is affected? Who needs to approve?
+
+  - type: dropdown
+    id: size
+    attributes:
+      label: Rough size
+      options:
+        - "XS — half a day"
+        - "S — 1–2 days"
+        - "M — 1 week"
+        - "L — 2–4 weeks"
+        - "XL — a month or more"
+    validations:
+      required: true
+
+  - type: textarea
+    id: risks
+    attributes:
+      label: Risks / open questions
+      description: What might go wrong? What do you not know yet?
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I read `specs/README.md` and `specs/constitution.md`.
+          required: true
+        - label: I will open a PR with `specs/NNN-slug/spec.md` after this issue is acknowledged.
+          required: true

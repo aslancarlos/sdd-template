@@ -1,0 +1,39 @@
+name: Feature request
+description: Suggest a small improvement or enhancement.
+title: "feat: <short summary>"
+labels: [enhancement, triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For larger features that change behavior or public contracts, please use the
+        **Spec proposal** template instead — it kicks off the SDD workflow.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What problem does this solve? Who has it?
+      placeholder: As a <role>, I want <capability>, so that <outcome>.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Rough sketch. Implementation detail not required.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: What else could solve this? Why is the proposal better?
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Mockups, links, related work.
